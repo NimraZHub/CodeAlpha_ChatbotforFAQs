@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app">
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand">
+        <div class="brand-icon">Q</div>
+        <div>
+          <h1>FAQ Assistant</h1>
+          <p class="subtitle">Ask a question, get an instant answer</p>
+        </div>
+      </div>
+      <span class="status-dot"><span class="dot"></span> Online</span>
+    </div>
+  </header>
+
+  <main class="chat-shell">
+    <div class="chat-window" id="chat-window">
+      <div class="message bot">
+        <div class="avatar bot-avatar">Q</div>
+        <div class="bubble">
+          Hi! I can answer common questions. Try one of the suggestions below, or type your own.
+        </div>
+      </div>
+    </div>
+
+    <div class="suggestions" id="suggestions">
+      {% for q in suggestions %}
+      <button class="chip" data-question="{{ q }}">{{ q }}</button>
+      {% endfor %}
+    </div>
+
+    <form class="input-row" id="chat-form" autocomplete="off">
+      <input type="text" id="user-input" placeholder="Type your question..." autocomplete="off" />
+      <button type="submit" id="send-btn">Send</button>
+    </form>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
